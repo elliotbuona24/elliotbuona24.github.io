@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Elliot Buona's student portfolio: cybersecurity, web development, leadership, and project work.">
+  <title>Elliot Buona | Student Portfolio</title>
+
+  <!-- Free CDN libraries: Bootstrap, jQuery, and jQuery UI. Internet is required for these assets. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#172033;--muted:#627087;--paper:#f5f7fb;--surface:#fff;--line:#e4e9f1;--blue:#3258d5;--pink:#d95ca8;--mint:#dff6ee;--shadow:0 18px 55px rgba(24,39,75,.09)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65;transition:background .2s,color .2s}
+    h1,h2,h3,.brand{font-family:'Manrope',sans-serif;letter-spacing:-.035em} a{color:var(--blue)} .skip-link{position:absolute;left:-999px;top:8px;background:#fff;padding:10px;z-index:1000}.skip-link:focus{left:8px}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .navbar{min-height:68px}.brand{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;margin-right:9px;background:linear-gradient(135deg,var(--blue),var(--pink));color:white;font-size:.78rem}
+    .nav-link{color:var(--muted);font-size:.92rem;font-weight:600}.nav-link:hover{color:var(--blue)}.btn{border-radius:12px;font-weight:700;padding:.65rem 1rem}.btn-primary{background:var(--blue);border-color:var(--blue)}.btn-outline-secondary{border-color:var(--line);color:var(--ink)}
+    .hero{padding:76px 0 56px}.hero-card{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(120deg,#eaf0ff 0%,#f7eafa 55%,#e8f7f2 100%);padding:clamp(28px,6vw,70px);box-shadow:var(--shadow)}.hero-card:after{content:'';position:absolute;width:330px;height:330px;border-radius:50%;right:-125px;top:-155px;background:rgba(255,255,255,.35)}
+    .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}.hero h1{max-width:780px;font-size:clamp(2.5rem,6vw,4.9rem);line-height:1.04;font-weight:800;margin:16px 0}.hero h1 span{background:linear-gradient(100deg,var(--blue),var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}.hero-copy{max-width:720px;color:#47536a;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(80,98,140,.17);background:rgba(255,255,255,.64);border-radius:99px;padding:7px 12px;font-size:.84rem;font-weight:700;color:#47536a}
+    .section{padding:34px 0 30px;scroll-margin-top:90px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section-heading h2{font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);margin:0}.section-heading p{margin:5px 0 0;color:var(--muted)}.surface{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(24,39,75,.035)}.pad{padding:25px}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.about-copy{font-size:1.02rem;color:#465269}.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}.fact strong{display:block;font-family:'Manrope',sans-serif;font-size:1.08rem}.fact span{color:var(--muted);font-size:.85rem}
+    .project-card{height:100%;padding:23px;transition:transform .2s,box-shadow .2s}.project-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.project-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#edf1ff;color:var(--blue);font-weight:900}.project-type{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.project-card h3{font-size:1.18rem;font-weight:800}.project-card p{color:var(--muted);font-size:.93rem}.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tag{font-size:.76rem;font-weight:700;border-radius:99px;padding:5px 9px;background:#f0f3f8;color:#47536a}
+    .github-box{padding:23px}.github-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.repo-card{height:100%;padding:17px;border:1px solid var(--line);border-radius:16px}.repo-card h3{font-size:1rem;font-weight:800;overflow-wrap:anywhere}.repo-card p{font-size:.86rem;color:var(--muted);margin-bottom:12px}.repo-meta{font-size:.78rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.status{font-size:.82rem;color:var(--muted)}
+    .timeline{position:relative;padding-left:25px}.timeline:before{content:'';position:absolute;left:6px;top:9px;bottom:8px;width:2px;background:var(--line)}.timeline-item{position:relative;padding:0 0 22px}.timeline-item:last-child{padding-bottom:0}.timeline-item:before{content:'';position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #e9edff}.timeline-item h3{font-size:1.04rem;font-weight:800;margin:0}.timeline-date{font-size:.84rem;color:var(--blue);font-weight:700}.timeline-item p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+    .skill-chip{display:inline-block;padding:9px 12px;margin:5px 5px 0 0;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-size:.88rem;font-weight:700}.activity-item{padding:15px 0;border-bottom:1px solid var(--line)}.activity-item:last-child{border-bottom:0;padding-bottom:0}.activity-item h3{font-size:1rem;font-weight:800;margin-bottom:4px}.activity-item p{color:var(--muted);font-size:.9rem;margin:0}
+    .contact-card{padding:clamp(22px,4vw,36px);background:linear-gradient(120deg,#202e53,#354fa8);color:white}.contact-card p{color:#e0e7ff}.contact-card a:not(.btn){color:white}.footer{padding:30px 0 45px;color:var(--muted);font-size:.85rem}
+    #skillsAccordion .ui-accordion-header{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:13px 16px;font:700 1rem 'DM Sans',sans-serif;margin-top:9px}#skillsAccordion .ui-accordion-content{border:1px solid var(--line);border-top:0;background:var(--surface);color:var(--muted);border-radius:0 0 12px 12px;padding:12px 16px}#skillsAccordion .ui-accordion-header.ui-accordion-header-active{border-radius:12px 12px 0 0;color:var(--blue)}
+    #portfolioTabs{padding:0;border:0;background:transparent}#portfolioTabs .ui-tabs-nav{border:0;background:transparent;padding:0;display:flex;gap:8px;flex-wrap:wrap}#portfolioTabs .ui-tabs-tab{border:1px solid var(--line);background:var(--surface);border-radius:99px;font-weight:700}#portfolioTabs .ui-tabs-tab.ui-tabs-active{border-color:var(--blue);background:var(--blue)}#portfolioTabs .ui-tabs-tab.ui-tabs-active a{color:#fff}#portfolioTabs .ui-tabs-anchor{color:var(--muted);padding:8px 13px}
+    body.dark{--ink:#ecf0f8;--muted:#a9b4c9;--paper:#101522;--surface:#171f30;--line:#293348;--shadow:0 18px 55px rgba(0,0,0,.24);background:var(--paper);color:var(--ink)}body.dark .topbar{background:rgba(18,25,40,.9)}body.dark .hero-card{background:linear-gradient(120deg,#202a4a,#352640 58%,#1d3c3a)}body.dark .hero-copy,body.dark .about-copy{color:#ccd5e6}body.dark .pill{background:rgba(20,28,45,.64);color:#d4dced}body.dark .fact{background:#121a29}body.dark .project-icon{background:#283456}body.dark .tag{background:#273146;color:#d4dced}body.dark .ui-widget-content{color:var(--muted)}body.dark #skillsAccordion .ui-accordion-header,body.dark #skillsAccordion .ui-accordion-content,body.dark #portfolioTabs .ui-tabs-tab{background:var(--surface);color:var(--ink)}body.dark #portfolioTabs .ui-tabs-tab.ui-tabs-active{background:var(--blue)}body.dark .btn-outline-secondary{color:var(--ink)}
+    @media(max-width:767px){.hero{padding-top:32px}.about-grid{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}.navbar .nav-link{font-size:.82rem}.hero-card{border-radius:22px}}
+    @media print{.topbar,.hero-actions,.github-box,.footer,.no-print{display:none!important}body{background:#fff!important;color:#111!important;font-size:11pt}.hero{padding:0 0 18px}.hero-card,.surface{box-shadow:none!important;border:0!important;background:#fff!important;padding:12px 0!important}.section{padding:12px 0}.section-heading h2{font-size:18pt}.contact-card{background:#fff!important;color:#111!important;padding:10px 0!important}.contact-card p{color:#333!important}.tag{border:1px solid #ddd;background:#fff!important}.project-card{padding:12px}.container{max-width:100%!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar no-print">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-mark">EB</span>Elliot Buona</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li><li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li><li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li><li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li><li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2"><button id="themeToggle" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Switch to dark mode">◐ Theme</button></li>
+          <li class="nav-item"><button class="btn btn-primary btn-sm" type="button" onclick="window.print()">Print / Save PDF</button></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container"><div class="hero-card">
+        <div class="eyebrow">Penn State student · Cybersecurity & information technology</div>
+        <h1>Curious about systems.<br><span>Focused on what’s next.</span></h1>
+        <p class="hero-copy">I’m Elliot, an Information Sciences and Technology student building experience across cybersecurity, web development, data, and team leadership. I like turning real needs into practical tools—and making the work clear for the people who use them.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#projects">Explore projects ↓</a><a class="btn btn-outline-secondary" href="https://github.com/elliotbuona24" target="_blank" rel="noopener">GitHub profile ↗</a><a class="btn btn-outline-secondary" href="#contact">Get in touch</a></div>
+        <div class="hero-meta"><span class="pill">🎓 Penn State · University Park</span><span class="pill">🛡️ Cybersecurity Analytics & Operations</span><span class="pill">📍 Erie, Pennsylvania</span></div>
+      </div></div>
+    </section>
+
+    <section class="section" id="about"><div class="container">
+      <div class="section-heading"><div><div class="eyebrow">A little about me</div><h2>Technology, service, and steady growth.</h2></div></div>
+      <div class="about-grid"><div class="surface pad"><p class="about-copy mb-0">I’m pursuing a B.S. in Cybersecurity Analytics and Operations at Penn State, with interests in security, web applications, and decision-making. Through Air Force ROTC, the Penn State Blue Band, and student leadership roles, I’ve learned to communicate clearly, follow through, and contribute when a team is counting on me. I’m continuing to build hands-on projects while developing my technical foundation.</p></div>
+        <div class="fact-grid"><div class="fact"><strong>3.65</strong><span>Cumulative GPA listed on resume</span></div><div class="fact"><strong>May 2028</strong><span>Expected graduation</span></div><div class="fact"><strong>Cyber + web</strong><span>Areas of study and practice</span></div><div class="fact"><strong>Dean’s List</strong><span>All completed semesters listed</span></div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="projects"><div class="container">
+      <div class="section-heading"><div><div class="eyebrow">Selected work</div><h2>Projects with a real use case.</h2><p>Course and leadership projects that connect code to people and operations.</p></div></div>
+      <div id="portfolioTabs">
+        <ul><li><a href="#tab-projects">Featured projects</a></li><li><a href="#tab-github">GitHub repositories</a></li></ul>
+        <div id="tab-projects" class="px-0">
+          <div class="row g-3">
+            <div class="col-md-6"><article class="surface project-card"><div class="project-top"><span class="project-icon">01</span><span class="project-type">Leadership · Web app</span></div><h3>ROTC Capstone live game board</h3><p>Built a live web game board for a 140+ cadet capstone exercise, helping track team scoring and exercise data in real time. Developed with JavaScript and Firebase and deployed through GitHub Pages.</p><div class="tag-list"><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">GitHub Pages</span><span class="tag">Live data</span></div></article></div>
+            <div class="col-md-6"><article class="surface project-card"><div class="project-top"><span class="project-icon">02</span><span class="project-type">Coursework · Team project</span></div><h3>Coding Club site: cart & billing</h3><p>Contributed cart and billing pages to a team-built Coding Club website as part of Programming for the Web. The coursework used JavaScript, jQuery, AJAX, and JSON.</p><div class="tag-list"><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">AJAX</span><span class="tag">JSON</span></div></article></div>
+            <div class="col-md-6"><article class="surface project-card"><div class="project-top"><span class="project-icon">03</span><span class="project-type">Data · Coursework</span></div><h3>Statistics for security and risk</h3><p>Applied descriptive and inferential statistics, hypothesis testing, and regression to analyze data in R—skills relevant to evidence-informed risk analysis.</p><div class="tag-list"><span class="tag">R</span><span class="tag">Statistics</span><span class="tag">Risk analysis</span></div></article></div>
+            <div class="col-md-6"><article class="surface project-card"><div class="project-top"><span class="project-icon">04</span><span class="project-type">Data · Coursework</span></div><h3>Relational data modeling</h3><p>Designed relational databases using ER diagrams and normalization, then wrote SQL queries to retrieve and manage data in Organization of Data.</p><div class="tag-list"><span class="tag">SQL</span><span class="tag">ER diagrams</span><span class="tag">Normalization</span></div></article></div>
+          </div>
+          <p class="small text-secondary mt-3 mb-0">Project descriptions reflect resume details. Add repository links or screenshots as you publish work.</p>
+        </div>
+        <div id="tab-github" class="px-0"><div class="surface github-box"><div class="github-head"><div><h3 class="h5 fw-bold mb-1">Public GitHub repositories</h3><div class="status" id="githubStatus" role="status">Loading public repositories…</div></div><a class="btn btn-outline-secondary btn-sm" href="https://github.com/elliotbuona24" target="_blank" rel="noopener">View all on GitHub ↗</a></div><div class="row g-3" id="repoList"></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="experience"><div class="container">
+      <div class="section-heading"><div><div class="eyebrow">Experience & involvement</div><h2>Learning by contributing.</h2></div></div>
+      <div class="row g-3"><div class="col-lg-7"><div class="surface pad"><div class="timeline">
+        <div class="timeline-item"><div class="timeline-date">Fall 2024 – Present</div><h3>Air Force ROTC · Penn State</h3><p>Type 2 Scholarship Recipient. Exercises Officer: led a 140+ cadet capstone with cadre and the intel team and built its live game board. Also served as Honor Guard Mission Support Group Commander and Training Flight Commander.</p></div>
+        <div class="timeline-item"><div class="timeline-date">Fall 2024 – Present</div><h3>Penn State Blue Band · Baritone</h3><p>Baritone Squad Leader (Fall 2026), leading and mentoring squad members through rehearsals and performances.</p></div>
+        <div class="timeline-item"><div class="timeline-date">Fall 2025 – Present</div><h3>Silver Wings · Treasurer</h3><p>Track a $10,000 budget in an Excel ledger, including funds, deposits, and purchases.</p></div>
+        <div class="timeline-item"><div class="timeline-date">July 2020 – Present</div><h3>McDonald’s · Crew Trainer</h3><p>Train new crew members, support quality standards, and provide customer service in a fast-paced team environment.</p></div>
+      </div></div></div>
+      <div class="col-lg-5"><div class="surface pad h-100"><h3 class="h5 fw-bold mb-3">Education</h3><div class="activity-item"><h3>Pennsylvania State University</h3><p>B.S. Cybersecurity Analytics and Operations · Geopolitics focus<br>Minors: Military Studies and Euphonium Performance<br>Expected May 2028</p></div><div class="activity-item"><h3>Metropolitan State University</h3><p>JROTC Cyber Academy Program · Summer 2022<br>Scholarship recipient; introductory security awareness and risk mitigation.</p></div><div class="activity-item"><h3>Seneca High School</h3><p>Wattsburg Area School District · Graduated June 2024 · Summa Cum Laude</p></div></div></div></div>
+    </div></section>
+
+    <section class="section" id="resume"><div class="container">
+      <div class="section-heading"><div><div class="eyebrow">Resume</div><h2>Download my resume.</h2><p>A quick overview of my education, projects, leadership, and experience.</p></div></div>
+      <div class="surface pad d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div><h3 class="h5 fw-bold mb-1">Elliot Buona · Resume</h3><p class="text-secondary mb-0">PDF format · Updated November 13, 2026</p></div>
+        <a class="btn btn-primary" href="Elliot_Buona_Resume_11-13-2026.pdf" target="_blank" rel="noopener">View / Download PDF ↗</a>
+      </div>
+      <p class="small text-secondary mt-2 mb-0">Upload the PDF to the same GitHub Pages repository as this page and keep the filename exactly as shown in the link.</p>
+    </div></section>
+
+    <section class="section" id="skills"><div class="container">
+      <div class="section-heading"><div><div class="eyebrow">Tools & foundations</div><h2>Skills I’m building and using.</h2><p>Grouped to make the mix of technical and people-focused experience easy to scan.</p></div></div>
+      <div class="row g-3"><div class="col-lg-7"><div id="skillsAccordion">
+        <h3>Programming & web</h3><div><span class="skill-chip">Java</span><span class="skill-chip">Python</span><span class="skill-chip">JavaScript</span><span class="skill-chip">HTML</span><span class="skill-chip">CSS</span><span class="skill-chip">jQuery</span><span class="skill-chip">AJAX</span><span class="skill-chip">JSON</span></div>
+        <h3>Security, data & analysis</h3><div><span class="skill-chip">Cybersecurity foundations</span><span class="skill-chip">SQL</span><span class="skill-chip">R</span><span class="skill-chip">Statistics</span><span class="skill-chip">Risk analysis</span><span class="skill-chip">Data modeling</span></div>
+        <h3>Tools & collaboration</h3><div><span class="skill-chip">GitHub</span><span class="skill-chip">VS Code</span><span class="skill-chip">MS Excel</span><span class="skill-chip">MS SQL Server</span><span class="skill-chip">RStudio</span><span class="skill-chip">IntelliJ</span><span class="skill-chip">Team leadership</span><span class="skill-chip">Training</span></div>
+      </div></div><div class="col-lg-5"><div class="surface pad h-100"><h3 class="h5 fw-bold">Relevant learning</h3><div class="tag-list mt-3"><span class="tag">Intro to Information Security</span><span class="tag">Networks & Telecommunications</span><span class="tag">Object-Oriented App Development</span><span class="tag">Organization of Data</span><span class="tag">Programming for the Web</span><span class="tag">Decision Theory</span><span class="tag">Statistics for Security & Risk Analysis</span></div><p class="small text-secondary mt-3 mb-0">Coursework is presented as academic experience—not professional certification.</p></div></div></div>
+    </div></section>
+
+    <section class="section" id="contact"><div class="container"><div class="surface contact-card"><div class="row align-items-center g-3"><div class="col-lg-8"><div class="eyebrow text-white-50">Let’s connect</div><h2 class="fw-bold mt-2">Interested in working together?</h2><p class="mb-0">I’m building experience in cybersecurity, IT, and web development. Reach out to talk about internships, projects, or opportunities to learn and contribute.</p></div><div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end"><a class="btn btn-light" href="mailto:elb5850@psu.edu">Email Elliot</a><a class="btn btn-outline-light" href="https://github.com/elliotbuona24" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></div></section>
+  </main>
+  <footer class="footer"><div class="container d-flex justify-content-between flex-wrap gap-2"><span>© <span id="year"></span> Elliot Buona · Student portfolio</span><span>Built with HTML, CSS, JavaScript, Bootstrap & jQuery UI.</span></div></footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(function(){
+      $('#portfolioTabs').tabs();
+      $('#skillsAccordion').accordion({heightStyle:'content',collapsible:true,active:0});
+      $('#year').text(new Date().getFullYear());
+
+      const savedTheme=localStorage.getItem('elliotPortfolioTheme');
+      if(savedTheme==='dark') document.body.classList.add('dark');
+      function updateThemeButton(){
+        const dark=document.body.classList.contains('dark');
+        $('#themeToggle').text(dark?'☀ Light':'◐ Theme').attr('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+      }
+      updateThemeButton();
+      $('#themeToggle').on('click',function(){
+        document.body.classList.toggle('dark');
+        localStorage.setItem('elliotPortfolioTheme',document.body.classList.contains('dark')?'dark':'light');
+        updateThemeButton();
+      });
+
+      // Uses GitHub's public, unauthenticated API. Repositories shown here are fetched live.
+      const status=$('#githubStatus'), list=$('#repoList');
+      $.ajax({url:'https://api.github.com/users/elliotbuona24/repos',data:{sort:'updated',per_page:6},dataType:'json'})
+        .done(function(repos){
+          if(!repos.length){status.text('No public repositories are available to display yet.');return;}
+          status.text('Live list of public repositories · sorted by recent updates');
+          repos.forEach(function(repo){
+            const description=repo.description||'No description added yet.';
+            const language=repo.language||'Project';
+            const card=$('<div class="col-md-6 col-xl-4"><article class="repo-card"><h3></h3><p></p><div class="repo-meta"></div></article></div>');
+            card.find('h3').text(repo.name);
+            card.find('p').text(description);
+            card.find('.repo-meta').text((language?'◉ '+language+'  ':'')+'★ '+repo.stargazers_count+' ⑂ '+repo.forks_count);
+            card.find('article').append($('<a class="small fw-bold" target="_blank" rel="noopener"></a>').attr('href',repo.html_url).text('Open repository ↗'));
+            list.append(card);
+          });
+        })
+        .fail(function(){status.text('Could not load repositories right now. Use the GitHub profile link to browse them.');});
+    });
+  </script>
+</body>
+</html>
